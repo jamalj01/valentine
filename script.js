@@ -125,13 +125,13 @@ function startConfetti() {
 
 // 1. Add your photo filenames here!
 const myPhotos = [
-    "photo1.jpg",
-    "photofirst.jpg",
-    "photo2.jpg",
-    "photo3.jpg", 
-    "photo4.jpg",
-    "photo5.jpg",
-    "photo6.jpg" 
+    "images/photo1.jpg",
+    "images/photofirst.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg", 
+    "images/photo4.jpg",
+    "images/photo5.jpg",
+    "images/photo6.jpg" 
 ];
 
 let currentPhotoIndex = 0;
