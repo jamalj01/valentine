@@ -39,7 +39,11 @@ yesBtn.addEventListener("click", () => {
     askCard.classList.add("hidden");
     yayCard.classList.remove("hidden");
     startConfetti();
+
+    document.getElementById("loveSong").play();
 });
+
+
 
 // Helper Functions
 function moveNoRandom() {
@@ -115,4 +119,88 @@ function startConfetti() {
         confetti.appendChild(p);
     }
     setTimeout(() => confetti.classList.add("hidden"), 7000);
+}
+
+// ✅ Gallery Logic
+
+// 1. Add your photo filenames here!
+const myPhotos = [
+    "photo1.jpg",
+    "photofirst.jpg",
+    "photo2.jpg",
+    "photo3.jpg", 
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg" 
+];
+
+let currentPhotoIndex = 0;
+
+const btnOpenGallery = document.getElementById("btnOpenGallery");
+const galleryCard = document.getElementById("galleryCard");
+const btnCloseGallery = document.getElementById("btnCloseGallery");
+const galleryImage = document.getElementById("galleryImage");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+
+// // Open Gallery
+// btnOpenGallery.addEventListener("click", () => {
+//     yayCard.classList.add("hidden");
+//     galleryCard.classList.remove("hidden");
+//     updateImage();
+// });
+const countdownModal = document.getElementById("countdownModal");
+const countdownNumber = document.getElementById("countdownNumber");
+
+btnOpenGallery.addEventListener("click", () => {
+    // 1. Hide the Yay card
+    yayCard.classList.add("hidden");
+    
+    // 2. Show the Countdown Modal
+    countdownModal.classList.remove("hidden");
+    
+    // 3. Start the timer
+    let count = 5;
+    countdownNumber.textContent = count;
+
+    const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+            countdownNumber.textContent = count;
+        } else {
+            // 4. When time is up...
+            clearInterval(timer);
+            countdownModal.classList.add("hidden");      // Hide countdown
+            galleryCard.classList.remove("hidden");      // Show photos
+            updateImage();                               // Load first photo
+        }
+    }, 1000); // Run every 1 second
+});
+
+// Close Gallery
+btnCloseGallery.addEventListener("click", () => {
+    galleryCard.classList.add("hidden");
+    yayCard.classList.remove("hidden");
+});
+
+// Next Button
+btnNext.addEventListener("click", () => {
+    currentPhotoIndex++;
+    if (currentPhotoIndex >= myPhotos.length) {
+        currentPhotoIndex = 0; // Loop back to start
+    }
+    updateImage();
+});
+
+// Previous Button
+btnPrev.addEventListener("click", () => {
+    currentPhotoIndex--;
+    if (currentPhotoIndex < 0) {
+        currentPhotoIndex = myPhotos.length - 1; // Loop to end
+    }
+    updateImage();
+});
+
+function updateImage() {
+    galleryImage.src = myPhotos[currentPhotoIndex];
 }

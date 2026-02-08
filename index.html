@@ -46,11 +46,42 @@
 
             <div class="love">I love you ❤️</div>
             <div class="love" id="whoself"></div>
+
+              <button class="yes" id="btnOpenGallery" style="margin-top: 20px;">
+                Here WE Go... 📸
+            </button>
         </div>
+
+        <div class="card hidden" id="galleryCard">
+            <h2 class="yay">Us ✨</h2>
+            
+            <div class="gallery-box">
+                <img id="galleryImage" src="" alt="Our Memory">
+            </div>
+
+            <div class="row" style="gap: 10px; margin-top: 15px; min-height: auto;">
+                <button class="no" id="btnPrev">⬅️ Prev</button>
+                <button class="yes" id="btnNext">Next ➡️</button>
+            </div>
+
+            <button class="sub" id="btnCloseGallery" style="margin-top: 20px; background: transparent; border: none; cursor: pointer; text-decoration: underline;">
+                Back to Celebration
+            </button>
+        </div>
+      
     </div>
 
     <div class="confetti hidden" id="confetti" aria-hidden="true"></div>
+    <audio id="loveSong" src="Anbil-Avan.mp3" loop></audio>
 
+    <div id="countdownModal" class="hidden overlay">
+        <div class="card">
+            <h2 class="yay">Get Ready! ✨</h2>
+            <div id="countdownNumber" class="count-num">5</div>
+            <p class="sub">Loading Memories...</p>
+        </div>
+    </div>
+    
     <script src="script.js"></script>
 </body>
 </html>
